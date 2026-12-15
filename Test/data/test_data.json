@@ -1,0 +1,99 @@
+{
+  "suite_name": "Kiem thu chuc nang Dang nhap & Dang ky tren Viblo",
+  "target_site": "https://viblo.asia/",
+  "test_cases": [
+    {
+      "id": "TC01",
+      "slug": "login_missing_password",
+      "group": "login",
+      "action": "submit_login",
+      "description": "Đăng nhập thiếu mật khẩu -> báo lỗi mật khẩu là bắt buộc",
+      "inputs": {
+        "username": "havanhau",
+        "password": ""
+      },
+      "expected_messages": [
+        "Mật khẩu là bắt buộc"
+      ]
+    },
+    {
+      "id": "TC02",
+      "slug": "login_missing_username",
+      "group": "login",
+      "action": "submit_login",
+      "description": "Đăng nhập thiếu tên người dùng/email -> báo lỗi bắt buộc",
+      "inputs": {
+        "username": "",
+        "password": "HaVanHau@@"
+      },
+      "expected_messages": [
+        "Tên người dùng/email là bắt buộc"
+      ]
+    },
+    {
+      "id": "TC03",
+      "slug": "login_wrong_credentials",
+      "group": "login",
+      "action": "submit_login",
+      "description": "Đăng nhập sai tài khoản hoặc mật khẩu -> báo lỗi xác thực",
+      "inputs": {
+        "username": "hau23062003@gmail.com",
+        "password": "Xinhzai1102@"
+      },
+      "expected_messages": [
+        "Wrong username/email or password"
+      ]
+    },
+    {
+      "id": "TC04",
+      "slug": "register_empty_all_fields",
+      "group": "register",
+      "action": "submit_register",
+      "description": "Đăng ký bỏ trống cả 5 trường -> báo đủ 5 lỗi bắt buộc",
+      "inputs": {
+        "full_name": "",
+        "email": "",
+        "account_name": "",
+        "password": "",
+        "confirm_password": ""
+      },
+      "expected_messages": [
+        "Tên là bắt buộc",
+        "Email là bắt buộc",
+        "Tên tài khoản là bắt buộc",
+        "Mật khẩu là bắt buộc",
+        "Xác nhận mật khẩu là bắt buộc"
+      ]
+    },
+    {
+      "id": "TC05",
+      "slug": "register_invalid_email_format",
+      "group": "register",
+      "action": "input_email_only",
+      "description": "Đăng ký nhập email sai định dạng -> báo lỗi email không hợp lệ",
+      "inputs": {
+        "email": "hauhauhau"
+      },
+      "expected_messages": [
+        "Phải là một email hợp lệ"
+      ]
+    },
+    {
+      "id": "TC06",
+      "slug": "register_invalid_password",
+      "group": "register",
+      "action": "submit_register",
+      "description": "Đăng ký nhập mật khẩu chứa khoảng trắng không hợp lệ -> báo lỗi mật khẩu",
+      "inputs": {
+        "full_name": "Hà Văn Hậu",
+        "email": "hauroll2306@gmail.com",
+        "account_name": "Hau@@1212",
+        "password": "hau      ",
+        "confirm_password": "hau      "
+      },
+      "expected_messages": [
+        "Mật khẩu không hợp lệ"
+      ]
+    }
+  ]
+}
